@@ -172,6 +172,7 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 | `testWMSLayerWithDatacubeMSI`                 | test      | Test a WMS with Datacube MSI                                                             |
 | `testWMSLayerWithDatacubeMSINoFullSubLayers`  | test      | Test a WMS with Datacube MSI                                                             |
 | `testWMSBadUrl`                               | testError | Test a WMS config with a bad url... _(expects `LayerServiceMetadataUnableToFetchError`)_ |
+| `testWmsLayerRestrictionFixture`              | test      | Test WMS LAYERS URL restrictions scope discovered and final Add Layer entries             |
 
 #### 1.2.5 WFS
 
@@ -182,6 +183,9 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 | `testWFSLayerWithGeometCurrentConditions` | test      | Test a WFS with Geomet Current Conditions                                                       |
 | `testWFSBadUrl`                           | testError | Test a WFS config with a bad url... _(expects `LayerServiceMetadataUnableToFetchError`)_        |
 | `testWFSOkayUrlNoCap`                     | testError | Test a WFS config with a okay url but no capabilities... _(expects `LayerNoCapabilitiesError`)_ |
+| `testOgcLayerRestrictionFixtures`         | test      | Test WFS LAYERS URL parsing, discovery scoping, and final Add Layer configuration               |
+| `testOgcLayerRestrictionUnknownId`        | testError | Test an unadvertised WFS LAYERS identifier raises validation feedback                           |
+| `testOgcLayerRestrictionEmptyId`          | testError | Test an empty WFS LAYERS identifier is rejected                                                |
 
 #### 1.2.6 GeoJSON
 
@@ -247,6 +251,7 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 | -------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------- |
 | `testStandaloneGeocoreWithAirborne`          | test | Test Geocore with Airborne                                                                                           |
 | `testInitGeocoreEsriFeaturePreservesLayerId` | test | Test Add Layer GeoCore initialization produces the expected configuration with only the selected FeatureServer layer |
+| `testGeocoreMissingOrEmptyEntriesFallback`  | test | Test missing and empty GeoCore sublayer lists use resolved entries and retain overrides                              |
 
 #### 1.2.13 Settings Cascade
 
@@ -1005,6 +1010,8 @@ are checked separately in the [manual WCAG plan](../../programming/release-testi
 | `testKeyboardShortcutClosesPanelsAndPreservesFooter` | test | Test Ctrl+M closes app-bar panels and map popovers while preserving the open footer panel                                                           |
 | `testNavbarPanelFocusOwnership`                      | test | Verify Basemap and Rotation preserve content across focus ownership changes, use distinct owners and callbacks, and return focus on Escape          |
 | `testCrosshairDetailsEscapeReturnsToMap`             | test | Test Escape closes the feature sub-panel and focuses its layer item, then closes Details and returns to the map                                     |
+| `testDetailsSubPanelCloseFocus`                      | test | Test guide-only Details Close focuses the panel close button and layer-opened Close returns focus to its layer                                      |
+| `testDetailsSubPanelEscapeFocus`                     | test | Test guide-only Details Escape from Close selection and guide content returns focus to panel Close, then to the map on a second Escape              |
 | `testDetailsEscapeOwnershipCancellation`             | test | Test two-level Escape after mouse cancellation, mouse-open Details, and Close preserve existing focus behavior                                      |
 | `testDetailsEscapeFocusLeaveCancellation`            | test | Test focus can leave query-opened Details' feature sub-panel, stays on Layers, and cancels its Escape focus return                                  |
 | `testKeyboardShortcutIgnoredForExportModal`          | test | Test Ctrl+M is ignored while Export is open and no map keyboard events are forwarded                                                                |
