@@ -750,9 +750,12 @@ its expected error. Finalizers restore the host width, map target, and usable vi
 
 #### Feature Info Configuration
 
-| Method                                | Type | Description                                                                                                                                                    |
-| ------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `testDetailsForGeoJSONOntarioAlberta` | test | Test Ontario/Alberta Details queries, layer/item visibility, feature zoom, nameField configuration, summary:false field exclusion, and custom field aliases... |
+| Method                                          | Type | Description                                                                                                                                                    |
+| ----------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `testDetailsForGeoJSONOntarioAlberta`           | test | Test Ontario/Alberta Details queries, layer/item visibility, feature zoom, nameField configuration, summary:false field exclusion, and custom field aliases... |
+| `testCoordinateInfoConfig`                      | test | Default settings and all initial-state/switch combinations; verifies the entry is rendered when enabled                                                         |
+| `testCoordinateInfoManualActivationBeforeClick` | test | Enables coordinate info before a click, checks rendered entry/placeholders, verifies off removes it, then checks a post-click feature                           |
+| `testInitialClickCoordinateOpensDetails`        | test | A configured `initialClickCoordinate` is queried at startup and opens Details without a focus trap; a configured app bar `selectedTab` stays active instead    |
 
 #### 3.2.2 Initial View
 
@@ -774,11 +777,14 @@ its expected error. Finalizers restore the host width, map target, and usable vi
 
 [↑ Back to top](#table-of-contents)
 
-| Method                                          | Type | Description                                                                                    |
-| ----------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------- |
-| `testViewSettingsZoomConstraints`               | test | Test viewSettings minZoom and maxZoom constraints                                              |
-| `testViewSettingsInitialViewVsHomeView`         | test | Test initialView sets zoom = 7, zoomToInitialExtent() changes zoom to 4 (homeView)             |
-| `testViewSettingsHomeButtonNavigatesToHomeView` | test | Test zoomToInitialExtent() navigates center to homeView coordinates ≈ [-95, 60] with tolerance |
+| Method                                          | Type | Description                                                                                                           |
+| ----------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------- |
+| `testViewSettingsZoomConstraints`               | test | Test viewSettings minZoom and maxZoom constraints                                                                     |
+| `testViewSettingsInitialViewVsHomeView`         | test | Test initialView sets zoom = 7, zoomToInitialExtent() changes zoom to 4 (homeView)                                    |
+| `testViewSettingsHomeButtonNavigatesToHomeView` | test | Test zoomToInitialExtent() navigates center to homeView coordinates ≈ [-95, 60] with tolerance                        |
+| `testViewSettingsRotation`                      | test | Rotation of 45° applied as π/4 radians (map info label and exported config in degrees), controls and view constraints with rotation enabled and disabled, including reprojection |
+| `testNoGeometryBasemapLabels`                   | test | Labels-only basemaps and tile metadata/attribution in LCC, Web Mercator, and North Pole LAEA; no labels when disabled |
+| `testNoGeometryBasemapLabelsFromConfig`         | test | A map configured with a labels-only no-geometry basemap renders its label layer and attribution                       |
 
 #### 3.2.5 Overview Map
 
@@ -1022,7 +1028,8 @@ are checked separately in the [manual WCAG plan](../../programming/release-testi
 | `testSettingsEntryGuard`                             | test | Verify the per-viewer Settings switch, initial Tab guard, and repeatable boundary prompt                                                            |
 | `testForwardEntryEnable`                             | test | Verify the top-link Tab handler, Enable, and activation of the first viewer’s map skip link                                                         |
 | `testStaticEntryEnable`                              | test | Verify Enable focuses the static companion viewer's shell without activating its crosshair, then restores its interaction mode                      |
-| `testForwardAndReverseEntrySkip`                     | test | Verify Skip lands on the opposite outer link in each direction, reverse Enable lands on the map skip link, and each scrolls fully into the viewport |
+| `testForwardAndReverseEntrySkip`                     | test | Verify Skip focuses the opposite outer link in each direction and the destination ends up visible in the viewport                                  |
+| `testReverseEntryEnableRevealsMapLink`               | test | Verify reverse Enable focuses and reveals the map skip link; skips in windows where the page ends before the above-viewport setup can be reached   |
 | `testSkipKeepsFocusUnderStationaryPointer`           | test | Verify a still pointer leaves Skip focus on the bottom outer link, and hover focus (moved, repeated, or without keyboard focus) lets arrows pan     |
 | `testFooterPanelReopensWithFocus`                    | test | Keyboard and pointer variants: Exit leaves the footer open and returns to its tab; collapse releases ownership; reopening focuses Exit              |
 | `testTwoMapKeyboardShortcuts`                        | test | Verify crosshair blur and Ctrl+M/Ctrl+Q affect only the appropriate viewer                                                                          |
