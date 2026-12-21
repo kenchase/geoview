@@ -374,7 +374,7 @@ export const generateThemeOptions = ({
         main: geoViewColors.success.main,
         contrastText: common.white,
       },
-      contrastThreshold: 3,
+      contrastThreshold: 4.5,
       tonalOffset: 0.2,
       text: {
         primary: geoViewColors.textColor.main,
