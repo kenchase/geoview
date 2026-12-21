@@ -66,7 +66,7 @@ import type { DataTableProps, DataTableRow } from './data-table-types';
 import { useStoreGeoViewMapId } from '@/core/stores/geoview-store';
 import { GeoviewRenderer } from '@/geo/utils/renderer/geoview-renderer';
 import { LayerFilters } from '@/geo/layer/gv-layers/layer-filters';
-import { getSearchHighlight } from '@/ui/style/palette-extensions';
+import { getSearchHighlight, getTableRowColors } from '@/ui/style/palette-extensions';
 
 /** The possible filters for numeric columns */
 const NUMERIC_FIELD_FILTERS = [
@@ -1121,10 +1121,11 @@ function DataTable({
 
   /** MUI table body row props configuration. */
   const memoMuiTableBodyRowProps = useCallback(
-    ({ row }: { row: MRTRow<DataTableRow> }): { 'aria-rowindex': number } => ({
+    ({ row }: { row: MRTRow<DataTableRow> }): { 'aria-rowindex': number; sx: SxProps } => ({
       'aria-rowindex': row.index + 2, // +2 to account for 1-based indexing and header row
+      sx: memoSxClasses.tableBodyRowHover as SxProps,
     }),
-    []
+    [memoSxClasses.tableBodyRowHover]
   );
 
   // Create the Material React Table
@@ -1195,6 +1196,7 @@ function DataTable({
     ),
     enableFilterMatchHighlighting: true,
     mrtTheme: {
+      baseBackgroundColor: getTableRowColors(sxtheme).base,
       matchHighlightColor: getSearchHighlight(sxtheme).match.background,
     },
     enableColumnResizing: true,

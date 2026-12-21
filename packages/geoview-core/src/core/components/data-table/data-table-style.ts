@@ -267,9 +267,15 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     justifyContent: 'end',
   },
   tableBody: {
-    // MRT owns the hover and pinned-cell shading layered over these stripes.
+    // MRT owns pinned-cell shading; tableBodyRowHover supplies the unselected-row hover overlay.
     '& tr:nth-of-type(odd) > td': {
       backgroundColor: getTableRowColors(theme).stripe,
+    },
+  },
+  tableBodyRowHover: {
+    // Keep MRT's selected-row hover styling unchanged.
+    '&:hover:not(.Mui-selected) > td::after': {
+      backgroundColor: getTableRowColors(theme).hover,
     },
   },
   lightboxButton: {
