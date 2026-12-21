@@ -246,7 +246,6 @@ function FileUploadSection({
         size="small"
         type="text"
         onClick={handleOpenFileInput}
-        className="buttonOutlineFilled"
         aria-label={t('layers.fileTypes')}
         tooltip={t('layers.fileTypes')}
         ref={uploadButtonRef}
@@ -321,19 +320,12 @@ function NavButtons({
   return (
     <ButtonGroup sx={memoSxClasses.buttonGroup}>
       {isLoading ? (
-        <IconButton
-          sx={memoSxClasses.loadingIconButton}
-          size="small"
-          className="buttonOutlineFilled"
-          disabled
-          aria-label={t('layers.stepOneLoading')}
-        >
+        <IconButton sx={memoSxClasses.loadingIconButton} size="small" disabled aria-label={t('layers.stepOneLoading')}>
           <CircularProgressBase size="20px" />
         </IconButton>
       ) : (
         <Button
           variant="contained"
-          className="buttonOutlineFilled"
           size="small"
           type="text"
           disabled={isLast ? layerName === undefined || layerName === '' : !stepButtonEnabled}
@@ -344,12 +336,12 @@ function NavButtons({
         </Button>
       )}
       {!isFirst && (
-        <Button variant="contained" className="buttonOutlineFilled" size="small" type="text" onClick={onBack} onKeyDown={onBackKeyDown}>
+        <Button variant="contained" size="small" type="text" onClick={onBack} onKeyDown={onBackKeyDown}>
           {t('layers.back')}
         </Button>
       )}
       {isFirst && (
-        <Button variant="contained" className="buttonOutlineFilled" size="small" type="text" onClick={onCancel}>
+        <Button variant="contained" size="small" type="text" onClick={onCancel}>
           {t('general.cancel')}
         </Button>
       )}

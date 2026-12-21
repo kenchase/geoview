@@ -117,7 +117,6 @@ const Sublayer = memo(({ layerPath }: SubLayerProps): JSX.Element => {
         sx={sxClasses.formControlLabelFull}
         control={
           <Checkbox
-            color="primary"
             checked={!isError && layerVisible === true}
             onChange={() => layerController.setOrToggleLayerVisibility(layerPath)}
             disabled={isError || parentHidden}
@@ -491,7 +490,6 @@ export function LayerDetails(props: LayerDetailsProps): JSX.Element | null {
       <FormControlLabel
         control={
           <Checkbox
-            color="primary"
             checked={item.isVisible === true}
             onChange={() => layerController.toggleItemVisibilityAndForget(layerPath, item)}
             disabled={isDisabled}
@@ -519,7 +517,6 @@ export function LayerDetails(props: LayerDetailsProps): JSX.Element | null {
       <FormControlLabel
         control={
           <Checkbox
-            color="primary"
             checked={allItemsChecked}
             onChange={() => layerController.setAllItemsVisibilityAndForget(layerPath, !allItemsChecked)}
             disabled={isDisabled}
@@ -815,9 +812,7 @@ export function LayerDetails(props: LayerDetailsProps): JSX.Element | null {
                 {layerItems && layerItems.length > 1 && renderHeaderCheckbox()}
                 {layerChildPaths && layerChildPaths.length > 0 && (
                   <FormControlLabel
-                    control={
-                      <Checkbox color="primary" checked={allSublayersVisible} onChange={handleToggleAllVisibility} disabled={layerHidden} />
-                    }
+                    control={<Checkbox checked={allSublayersVisible} onChange={handleToggleAllVisibility} disabled={layerHidden} />}
                     label={
                       <Box component="span" sx={[sxClasses.boldLabel, layerHidden && hiddenStyle] as SxProps}>
                         {t('layers.toggleSublayersVisibility')}

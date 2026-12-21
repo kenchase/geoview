@@ -690,8 +690,6 @@ export const generateThemeOptions = ({
       MuiFormLabel: {
         styleOverrides: {
           root: ({ theme }) => ({
-            color: theme.palette.text.secondary,
-            opacity: 1,
             // Keep the focused label the same as the root color, but preserve MUI's error color
             '&.Mui-focused:not(.Mui-error)': {
               color: theme.palette.text.secondary,

@@ -200,7 +200,7 @@ export default function Share(): JSX.Element | null {
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCopyUrl} type="text" variant="contained" color="primary" autoFocus>
+          <Button onClick={handleCopyUrl} type="text" variant="contained" autoFocus>
             {t('general.copy')}
           </Button>
           <Button onClick={handleCloseModal} type="text">
