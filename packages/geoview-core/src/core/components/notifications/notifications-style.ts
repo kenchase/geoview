@@ -116,6 +116,8 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
+    flexGrow: 1,
+    minWidth: 0,
     gap: theme.spacing(1),
     fontSize: theme.typography.body2.fontSize,
     color: theme.palette.text.primary,
@@ -123,9 +125,6 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     overflowWrap: 'break-word',
     wordBreak: 'break-word',
     whiteSpace: 'pre-wrap',
-  },
-  notificationsItemButton: {
-    marginLeft: 'auto',
   },
   notificationsItemCount: {
     display: 'inline-block',
@@ -135,8 +134,9 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     fontSize: theme.typography.body2.fontSize,
     borderRadius: theme.shape.borderRadiusFull,
     height: '20px',
-    lineHeight: '20px',
+    lineHeight: theme.typography.body2.lineHeight,
     textAlign: 'center',
+    marginLeft: 'auto',
   },
   emptyMessage: {
     padding: theme.spacing(2, 2),

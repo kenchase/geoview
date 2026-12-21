@@ -147,7 +147,6 @@ const NotificationItem = memo(
           aria-describedby={notification.key}
           size="small"
           onClick={handleRemove}
-          sx={sxClasses.notificationsItemButton}
         >
           <DeleteIcon />
         </IconButton>

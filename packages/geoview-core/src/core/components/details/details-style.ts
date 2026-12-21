@@ -89,15 +89,9 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     display: 'block',
   },
   boxContainerFeatureInfo: {
-    overflowWrap: 'break-word',
-    wordBreak: 'break-word',
-    whiteSpace: 'pre-wrap',
-    fontSize: theme.typography.body1.fontSize,
-    lineHeight: '19px',
     '& .MuiTable-root': {
       tableLayout: 'fixed',
       borderCollapse: 'separate',
-      borderSpacing: 0,
     },
   },
   flexBoxAlignCenter: {
