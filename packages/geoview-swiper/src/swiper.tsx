@@ -545,7 +545,8 @@ export function Swiper(props: SwiperProps): JSX.Element {
             ref={swiperRef}
             onKeyDown={handleKeyDown}
           >
-            <Tooltip title={t('swiper.tooltip')}>
+            {/* Explicit until map plugins receive the GeoView theme (#3835). */}
+            <Tooltip title={t('swiper.tooltip')} placement="top">
               <Box className="handleContainer" aria-hidden="true">
                 <HandleIcon sx={memoSxClasses.handle} className="handleL" />
                 <HandleIcon sx={memoSxClasses.handle} className="handleR" />

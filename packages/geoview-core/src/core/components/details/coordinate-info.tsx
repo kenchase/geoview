@@ -134,7 +134,7 @@ export function CoordinateInfoSwitch(): JSX.Element {
   }, []);
 
   return (
-    <Tooltip title={t('details.toggleCoordinateInfo')} placement="top">
+    <Tooltip title={t('details.toggleCoordinateInfo')}>
       <span>
         <Switch
           className="coordinate-info-toggle"

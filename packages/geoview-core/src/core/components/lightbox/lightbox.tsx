@@ -250,12 +250,12 @@ export const LightboxImg = memo(({ open, slides, index, exited, onSlideChange }:
         buttonPrev: slides.length <= 1 ? () => null : () => <LightboxNavButton direction="prev" />,
         buttonNext: slides.length <= 1 ? () => null : () => <LightboxNavButton direction="next" />,
         iconClose: () => (
-          <Tooltip title={labels.Close} placement="top">
+          <Tooltip title={labels.Close}>
             <CloseIcon />
           </Tooltip>
         ),
         iconDownload: () => (
-          <Tooltip title={labels.Download} placement="top">
+          <Tooltip title={labels.Download}>
             <DownloadIcon />
           </Tooltip>
         ),

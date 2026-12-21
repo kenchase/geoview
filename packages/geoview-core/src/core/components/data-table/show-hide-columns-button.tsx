@@ -67,7 +67,7 @@ const ColumnMenuItem = memo(({ column, isVisible, onToggle }: ColumnMenuItemProp
 
   return (
     <MenuItem disableRipple onKeyDown={handleKeyDown} role="menuitemcheckbox" aria-checked={isVisible}>
-      <Switch size="small" checked={isVisible} onChange={handleChange} label={column.columnDef.header} />
+      <Switch checked={isVisible} onChange={handleChange} label={column.columnDef.header} />
     </MenuItem>
   );
 });

@@ -56,7 +56,6 @@ function FilterDataToExtent(props: FilterDataToExtentProps): JSX.Element {
 
   return (
     <Switch
-      size="small"
       onChange={handleFilterToggle}
       checked={datatableSettings[layerPath].filterDataToExtent}
       sx={sxClasses.filterMap}

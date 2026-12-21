@@ -306,7 +306,6 @@ export const LayerListItem = memo(({ id, isSelected, layer, onListItemClick, com
       </Box>
       <Tooltip
         title={memoTooltipTitle ?? ''}
-        placement="top"
         arrow
         enterDelay={theme.transitions.duration.tooltipDelay}
         enterNextDelay={theme.transitions.duration.tooltipDelay}

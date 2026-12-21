@@ -497,8 +497,14 @@ export const generateThemeOptions = ({
           },
         },
       },
+      MuiSwitch: {
+        defaultProps: {
+          size: 'small',
+        },
+      },
       MuiTooltip: {
         defaultProps: {
+          placement: 'top',
           slotProps: {
             popper: {
               container: tooltipsPopperContainer,

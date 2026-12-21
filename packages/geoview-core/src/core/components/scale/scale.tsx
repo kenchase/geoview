@@ -275,7 +275,7 @@ export const Scale = memo(({ expanded }: ScaleProps): JSX.Element => {
   ]);
 
   return (
-    <Tooltip title={t('mapnav.scale')} placement="top">
+    <Tooltip title={t('mapnav.scale')}>
       <Box sx={SCALE_BOX_STYLES}>
         <Box id={DomHelper.buildScaleControlBarMetricId(mapId)} sx={memoSxClasses.scaleControl} />
         <Box id={DomHelper.buildScaleControlBarImperialId(mapId)} sx={memoSxClasses.scaleControl} />

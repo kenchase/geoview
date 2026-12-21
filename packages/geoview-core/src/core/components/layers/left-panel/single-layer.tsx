@@ -910,7 +910,6 @@ export function SingleLayer({
         </Box>
         <Tooltip
           title={memoTooltipTitle}
-          placement="top"
           enterDelay={theme.transitions.duration.tooltipDelay}
           enterNextDelay={theme.transitions.duration.tooltipDelay}
           arrow

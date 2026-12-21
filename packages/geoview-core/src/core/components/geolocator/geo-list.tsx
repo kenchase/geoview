@@ -84,7 +84,6 @@ export function GeoList({ geoListItems, searchValue }: GeoListProps): JSX.Elemen
         // tooltip is here for when the name is too long to be shown in full in the list
         <Tooltip
           title={getTooltipTitle(geoListItem)}
-          placement="top"
           // sometimes when we search by `bay`, response can have name and lat same, that's why index is used to distinguish
           key={`${geoListItem.name}-${geoListItem.lat}-${index.toString()}`}
           describeChild

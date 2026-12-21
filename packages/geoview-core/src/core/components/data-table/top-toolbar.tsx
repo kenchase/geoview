@@ -219,7 +219,6 @@ function TopToolbar(props: TopToolbarProps<DataTableRow>): JSX.Element {
           <Switch
             checked={table.getState().showColumnFilters}
             onChange={() => table.setShowColumnFilters(!table.getState().showColumnFilters)}
-            size="small"
             label={
               table.getState().showColumnFilters
                 ? `${t('general.hide')} ${t('dataTable.filterToggle')}`

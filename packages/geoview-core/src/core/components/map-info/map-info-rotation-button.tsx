@@ -54,7 +54,7 @@ export function MapInfoRotationButton(): JSX.Element {
       : `${t('mapctrl.rotation.rotation')}: ${rotationDegrees}°`;
 
   return (
-    <Tooltip title={tooltipText} placement="top">
+    <Tooltip title={tooltipText}>
       <Box
         sx={memoSxClasses.container}
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so keyboard users can reach the rotation tooltip

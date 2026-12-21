@@ -106,13 +106,7 @@ function SwiperLayerSettingsSection({ layerPath, controller }: SwiperLayerSettin
         {t('swiper.settingsTitle')}
       </Typography>
       <Box sx={sxClasses.swiperSectionContent}>
-        <Switch
-          size="small"
-          onChange={handleToggleSwiper}
-          label={t('swiper.useWithSwiper')}
-          checked={isInSwiper}
-          data-testid="swiper-bar-option"
-        />
+        <Switch onChange={handleToggleSwiper} label={t('swiper.useWithSwiper')} checked={isInSwiper} data-testid="swiper-bar-option" />
         {isInSwiper && (
           <Select
             value={currentSide}
@@ -198,14 +192,7 @@ export function LayerSettingsPanel({ layerPath }: LayerSettingsPanelProps): JSX.
    * @returns The text visibility toggle
    */
   function renderToggleTextButton(): JSX.Element {
-    return (
-      <Switch
-        size="small"
-        onChange={handleToggleText}
-        label={textVisible ? t('legend.hideText') : t('legend.showText')}
-        checked={textVisible}
-      />
-    );
+    return <Switch onChange={handleToggleText} label={textVisible ? t('legend.hideText') : t('legend.showText')} checked={textVisible} />;
   }
 
   /**
@@ -224,12 +211,8 @@ export function LayerSettingsPanel({ layerPath }: LayerSettingsPanelProps): JSX.
           {t('layers.layerInfoInteraction')}
         </Typography>
         <Box sx={sxClasses.infoSectionContent}>
-          {isLayerHoverable && (
-            <Switch size="small" onChange={handleToggleHoverable} label={t('layers.layerHoverable')} checked={hoverable} />
-          )}
-          {isLayerQueryable && (
-            <Switch size="small" onChange={handleToggleQueryable} label={t('layers.layerQueryable')} checked={queryable} />
-          )}
+          {isLayerHoverable && <Switch onChange={handleToggleHoverable} label={t('layers.layerHoverable')} checked={hoverable} />}
+          {isLayerQueryable && <Switch onChange={handleToggleQueryable} label={t('layers.layerQueryable')} checked={queryable} />}
           {hasText && renderToggleTextButton()}
         </Box>
       </Box>

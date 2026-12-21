@@ -72,7 +72,6 @@ const LegendListItem = memo(
       <ListItem sx={sxClasses.layerListItem} className={`layerListItem ${itemClassName || ''}`}>
         <Tooltip
           title={tooltipTitle || (showNameTooltip ? name : '')}
-          placement="top"
           enterDelay={theme.transitions.duration.tooltipDelay}
           enterNextDelay={theme.transitions.duration.tooltipDelay}
           slotProps={{

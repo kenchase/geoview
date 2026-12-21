@@ -122,7 +122,6 @@ export const StacItemCard = memo(function StacItemCardComponent(props: StacItemC
         )}
         {canPreview && (
           <Switch
-            size="small"
             name={itemKey}
             checked={isPreviewed}
             onChange={onTogglePreview}

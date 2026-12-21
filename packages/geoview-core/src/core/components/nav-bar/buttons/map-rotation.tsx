@@ -237,9 +237,7 @@ export default function MapRotation(): JSX.Element {
           >
             {t('mapnav.rotation.reset')}
           </Button>
-          {showFixNorthSwitch && (
-            <Switch size="small" onChange={handleFixNorth} label={t('mapctrl.rotation.fixedNorth') || ''} checked={isFixNorth} />
-          )}
+          {showFixNorthSwitch && <Switch onChange={handleFixNorth} label={t('mapctrl.rotation.fixedNorth') || ''} checked={isFixNorth} />}
         </Box>
       </Box>
     );

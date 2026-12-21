@@ -192,15 +192,7 @@ function TooltipCell({ children, title, isOpen = false }: TooltipCellProps): JSX
   }, [isOpen]);
 
   return (
-    <Tooltip
-      title={title}
-      placement="top"
-      arrow
-      open={isTruncated && (isOpen || isHovered)}
-      disableHoverListener
-      disableFocusListener
-      disableTouchListener
-    >
+    <Tooltip title={title} arrow open={isTruncated && (isOpen || isHovered)} disableHoverListener disableFocusListener disableTouchListener>
       <Box ref={contentRef} component="span" sx={truncatedCellContentSx} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
         {children}
       </Box>

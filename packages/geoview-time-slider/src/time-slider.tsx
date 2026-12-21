@@ -874,7 +874,7 @@ export function TimeSlider(props: TimeSliderProps): JSX.Element {
         </Typography>
         <Tooltip title={filtering ? t('timeSlider.slider.disableFilter') : t('timeSlider.slider.enableFilter')}>
           <Box component="span">
-            <Switch size="small" checked={filtering} onChange={handleCheckbox} label={t('timeSlider.slider.filter')} />
+            <Switch checked={filtering} onChange={handleCheckbox} label={t('timeSlider.slider.filter')} />
           </Box>
         </Tooltip>
       </Box>

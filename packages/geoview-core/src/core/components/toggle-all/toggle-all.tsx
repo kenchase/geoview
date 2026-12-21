@@ -82,7 +82,7 @@ export function ToggleAll({ source, containerType }: ToggleAllProps): JSX.Elemen
   return (
     <Box id={`${mapId}-${containerType}-${source}-toggle-all`} sx={memoToggleAllStyles}>
       {hasNonErrorLayers && (source === 'legend' || displayState === 'view') && (
-        <Tooltip title={t('toggleAll.showTooltip')} placement="top" describeChild>
+        <Tooltip title={t('toggleAll.showTooltip')} describeChild>
           <span>
             <Switch
               size={isSmallScreen ? 'small' : 'medium'}
@@ -96,7 +96,7 @@ export function ToggleAll({ source, containerType }: ToggleAllProps): JSX.Elemen
         </Tooltip>
       )}
       {hasCollapsibleLayers && (source === 'legend' || displayState === 'view') && (
-        <Tooltip title={t('toggleAll.collapseTooltip')} placement="top" describeChild>
+        <Tooltip title={t('toggleAll.collapseTooltip')} describeChild>
           <span>
             <Switch
               size={isSmallScreen ? 'small' : 'medium'}

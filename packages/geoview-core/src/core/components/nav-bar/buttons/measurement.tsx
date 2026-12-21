@@ -529,7 +529,6 @@ export default function Measurement(): JSX.Element {
           label={!isMeasurementActive ? t('general.enable') : t('general.disable')}
           checked={isMeasurementActive}
           onChange={handleMeasurementToggle}
-          size="small"
         />
 
         {/* Segment Labels Toggle */}
@@ -537,7 +536,6 @@ export default function Measurement(): JSX.Element {
           label={t('measurement.segmentLabels')}
           checked={showSegmentLabels}
           onChange={handleSegmentLabelsToggle}
-          size="small"
           disabled={!isMeasurementActive}
         />
         {/* Line/Polygon Selection */}

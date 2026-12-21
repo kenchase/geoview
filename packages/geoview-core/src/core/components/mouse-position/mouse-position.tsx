@@ -217,7 +217,7 @@ export const MousePosition = memo((props: MousePositionProps): JSX.Element => {
   }, [positionMode, memoPositions, pointerPosition, handleRadioChange, handleRadioGroupClick, handleRadioGroupKeyDown, memoSxClasses, t]);
 
   return (
-    <Tooltip title={t('mapctrl.mouseposition.coordinates')} placement="top">
+    <Tooltip title={t('mapctrl.mouseposition.coordinates')}>
       <Box sx={memoSxClasses.container}>
         {expanded ? (
           // Expanded: Semantic radio group with checkmark visual indicators
