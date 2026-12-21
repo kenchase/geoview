@@ -378,7 +378,7 @@ export const generateThemeOptions = ({
       tonalOffset: 0.2,
       text: {
         primary: geoViewColors.textColor.main,
-        secondary: geoViewColors.textColor.light[200], // WCAG - ensures sufficient contrast for accessibility
+        secondary: mode === 'dark' ? geoViewColors.textColor.dark[200] : geoViewColors.textColor.light[200], // WCAG - ensures sufficient contrast for accessibility
       },
       background,
       action: {
