@@ -107,13 +107,6 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
   inlineBlock: {
     display: 'inline-block',
   },
-  featureDetailModal: {
-    '& .MuiDialog-container': {
-      '& .MuiPaper-root': {
-        minWidth: '40rem',
-      },
-    },
-  },
   layoutSwitch: {
     alignItems: 'center',
     display: 'flex',
