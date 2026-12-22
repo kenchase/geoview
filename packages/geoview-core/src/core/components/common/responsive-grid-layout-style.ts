@@ -1,7 +1,7 @@
 import type { Theme } from '@mui/material/styles';
 import type { SxStyles } from '@/ui/style/types';
 import { geoViewColors as defaultGeoViewColors } from '@/ui/style/default';
-import { FOCUS_OUTLINE_WIDTH, getFocusIndicatorStyles } from '@/ui/style/themeOptionsGenerator';
+import { FOCUS_OUTLINE_WIDTH, getFocusIndicatorStyles, getInsetFocusIndicatorStyles } from '@/ui/style/themeOptionsGenerator';
 
 /** Theme-independent top-panel styles, passed as objects to ResponsiveGrid panels. */
 export const TOP_PANEL_STYLES = {
@@ -97,8 +97,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
         backgroundColor: theme.palette.primary.dark,
       },
       '&.Mui-focusVisible': {
-        outlineOffset: '-2px',
-        boxShadow: 'none',
+        ...getInsetFocusIndicatorStyles(theme),
       },
     },
     '& .MuiButtonGroup-firstButton': {

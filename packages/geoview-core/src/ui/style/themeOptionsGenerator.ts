@@ -1,6 +1,6 @@
 import type { PaletteMode, ThemeOptions } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
-import { darken, getContrastRatio, lighten } from '@mui/material/styles';
+import { alpha, darken, getContrastRatio, lighten } from '@mui/material/styles';
 import { common } from '@mui/material/colors';
 import type { CSSObject } from '@mui/system';
 import type { IGeoViewColors, ThemeTypographyInput, TypographyVariant, TypographyScaleKey } from '@/ui/style/types';
@@ -91,6 +91,27 @@ export const getFocusIndicatorStyles = (geoViewColors: IGeoViewColors): CSSObjec
   outlineOffset: FOCUS_OUTLINE_OFFSET,
   boxShadow: `0 0 0 ${FOCUS_HALO_SIZE} ${geoViewColors.focusIndicator.halo}`,
 });
+
+/**
+ * Gets the inset focus indicator used by controls inside clipped containers.
+ *
+ * @param theme - The current theme
+ * @returns Inset outline and halo styles
+ */
+export const getInsetFocusIndicatorStyles = (theme: Theme): CSSObject => {
+  const outline =
+    theme.palette.geoViewColor?.focusIndicator.outline ??
+    (theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black);
+  const halo =
+    theme.palette.geoViewColor?.focusIndicator.halo ??
+    (theme.palette.mode === 'dark' ? alpha(theme.palette.common.black, 0.8) : theme.palette.common.white);
+
+  return {
+    outline: `${FOCUS_OUTLINE_WIDTH} solid ${outline}`,
+    outlineOffset: `-${FOCUS_OUTLINE_WIDTH}`,
+    boxShadow: `inset 0 0 0 ${FOCUS_HALO_SIZE} ${halo}`,
+  };
+};
 
 /**
  * WCAG-compliant focus indicator styles for InputBase-derived form controls.
@@ -215,10 +236,6 @@ const getButtonStyleOverrides = (
     backgroundColor: `transparent`,
     border: `2px solid transparent`,
     color: palette.primary.main,
-    '&:focus': {
-      backgroundColor: palette.primary.main,
-      color: palette.primary.contrastText,
-    },
     '&:not(:disabled):not([aria-disabled="true"])': {
       '&:hover': {
         backgroundColor: palette.action.hover,

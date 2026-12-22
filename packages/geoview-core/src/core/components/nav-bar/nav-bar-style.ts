@@ -1,5 +1,6 @@
 import type { Theme } from '@mui/material/styles';
 import type { SxStyles } from '@/ui/style/types';
+import { getInsetFocusIndicatorStyles } from '@/ui/style/themeOptionsGenerator';
 import {
   NAV_BAR_OVERVIEW_OFFSET,
   NAV_BAR_BOTTOM_OFFSET,
@@ -115,10 +116,9 @@ export const getSxClasses = (theme: Theme, panelWidth?: string | number): SxStyl
       '&.highlighted.active:hover:not(:disabled):not([aria-disabled="true"])': {
         backgroundColor: theme.palette.primary.dark,
       },
-      // Override global focus indicator for NavBar buttons
+      // Keep the focus indicator inside the clipped button group
       '&.Mui-focusVisible': {
-        outlineColor: 'transparent',
-        boxShadow: 'none',
+        ...getInsetFocusIndicatorStyles(theme),
       },
     },
     popper: {

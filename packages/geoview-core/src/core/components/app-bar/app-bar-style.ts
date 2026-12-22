@@ -1,5 +1,6 @@
 import type { Theme } from '@mui/material/styles';
 import type { SxStyles } from '@/ui/style/types';
+import { getInsetFocusIndicatorStyles } from '@/ui/style/themeOptionsGenerator';
 
 /**
  * Gets custom sx classes for the app-bar.
@@ -85,10 +86,9 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
         color: theme.palette.text.disabled,
         cursor: 'not-allowed',
       },
-      // Override global focus indicator for AppBar buttons
-      '&.Mui-focusVisible': {
-        outlineColor: 'transparent',
-        boxShadow: 'none',
+      // Keep the focus indicator inside the scrolling AppBar
+      '&.Mui-focusVisible, &.appBarButtonStatic.Mui-focusVisible': {
+        ...getInsetFocusIndicatorStyles(theme),
       },
     },
   },

@@ -1,8 +1,7 @@
-import { alpha } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 import { GEOVIEW_SHAPE } from '@/ui/style/default';
 import type { SxStyles } from '@/ui/style/types';
-import { FOCUS_HALO_SIZE, FOCUS_OUTLINE_WIDTH } from '@/ui/style/themeOptionsGenerator';
+import { getInsetFocusIndicatorStyles } from '@/ui/style/themeOptionsGenerator';
 
 /**
  * Gets custom sx classes for the tabs component.
@@ -13,15 +12,6 @@ import { FOCUS_HALO_SIZE, FOCUS_OUTLINE_WIDTH } from '@/ui/style/themeOptionsGen
  * @returns The sx classes object
  */
 export const getSxClasses = (theme: Theme, isMapFullScreen: boolean, appHeight: string): SxStyles => {
-  const focusIndicator = {
-    outline:
-      theme.palette.geoViewColor?.focusIndicator.outline ??
-      (theme.palette.mode === 'dark' ? theme.palette.common.white : theme.palette.common.black),
-    halo:
-      theme.palette.geoViewColor?.focusIndicator.halo ??
-      (theme.palette.mode === 'dark' ? alpha(theme.palette.common.black, 0.8) : theme.palette.common.white),
-  };
-
   return {
     wrapper: {
       display: 'flex',
@@ -62,9 +52,7 @@ export const getSxClasses = (theme: Theme, isMapFullScreen: boolean, appHeight: 
         maxWidth: '18px',
       },
       '&.Mui-focusVisible': {
-        outline: `${FOCUS_OUTLINE_WIDTH} solid ${focusIndicator.outline}`,
-        outlineOffset: `-${FOCUS_OUTLINE_WIDTH}`,
-        boxShadow: `inset 0 0 0 ${FOCUS_HALO_SIZE} ${focusIndicator.halo}`,
+        ...getInsetFocusIndicatorStyles(theme),
       },
       transition: theme.transitions.create('background-color', {
         duration: theme.transitions.duration.standard,
