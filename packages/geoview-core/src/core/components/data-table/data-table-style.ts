@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Theme } from '@mui/material/styles';
+import { darken } from '@mui/material/styles';
 import type { SxProps, SxStyles } from '@/ui/style/types';
 import { ellipsisOverflow } from '@/ui/style/default';
 import { FOCUS_OUTLINE_WIDTH } from '@/ui/style/themeOptionsGenerator';
@@ -110,6 +111,13 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     justifyContent: 'center !important',
     textAlign: 'center',
     padding: theme.spacing(0.5, 0.75),
+    // Match MRT's pinned shade and outrank its row-level overlay without changing the shadow.
+    '&&[data-pinned="true"]': {
+      opacity: 1,
+      '&::before': {
+        backgroundColor: darken(getTableRowColors(theme).base, theme.palette.mode === 'dark' ? 0.05 : 0.01),
+      },
+    },
     '& > div': {
       justifyContent: 'center',
     },
