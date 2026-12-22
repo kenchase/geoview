@@ -93,8 +93,10 @@ shared home for palette-extension getters and their external plain-MUI-theme fal
 directly. Add a resolver there when introducing another extension.
 
 The table-row getter supplies the shared base, stripe, and hover colours for Details and Data Table.
-MRT owns Data Table's hover and pinned-cell shading; the style module supplies only the stripe
-underneath those overlays. The map-artwork getter resolves `geoViewColor.mapArtwork`, including its
+Data Table passes the base row colour to MRT and applies the hover token to unselected rows; MRT still
+controls selected-row hover and the pinned-cell edge shadow. GeoView supplies the odd-row stripes and
+makes pinned cells opaque with a slightly darker shade of the base colour. The map-artwork getter
+resolves `geoViewColor.mapArtwork`, including its
 defaults when a GeoView palette is unavailable. Guide uses the search-highlight match/current
 background-text pairs; Data Table passes the match background to MRT. Do not borrow `warning` for
 search.
