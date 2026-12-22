@@ -39,10 +39,11 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       background: theme.palette.primary.main,
       minHeight: 0,
     },
-    '& .MuiTab-root:hover .MuiTab-icon': {
-      color: theme.palette.text.primary,
-    },
     '& .MuiTab-root.Mui-selected .MuiTab-icon': {
+      color: theme.palette.primary.contrastText,
+    },
+    '& .MuiTab-root.Mui-selected:hover:not(:disabled):not([aria-disabled="true"])': {
+      backgroundColor: theme.palette.primary.dark,
       color: theme.palette.primary.contrastText,
     },
   },

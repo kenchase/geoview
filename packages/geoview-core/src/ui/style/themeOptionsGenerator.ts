@@ -122,7 +122,19 @@ const getButtonStyleOverrides = (
   transitions: Theme['transitions']
 ): CSSObject => ({
   '&.highlighted': {
-    '&:hover, &:active, &.active': {
+    '&:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover': {
+        backgroundColor: palette.action.hover,
+      },
+      '&:active, &.active': {
+        backgroundColor: palette.primary.main,
+        color: palette.primary.contrastText,
+      },
+      '&.active:hover': {
+        backgroundColor: palette.primary.dark,
+      },
+    },
+    '&.active[aria-disabled="true"]': {
       backgroundColor: palette.primary.main,
       color: palette.primary.contrastText,
     },
@@ -131,15 +143,23 @@ const getButtonStyleOverrides = (
     backgroundColor: 'transparent',
     border: `3px solid transparent`,
     color: palette.primary.main,
-    '&:hover, &:active, &.active': {
-      backgroundColor: palette.action.hover,
-      border: `3px solid ${palette.primary.light}`,
-      color: palette.primary.dark,
-    },
-    // Active state gets a stronger border than hover: this must come after the
-    // combined hover/active block to override its borderColor.
-    '&:active, &.active': {
-      borderColor: palette.primary.main,
+    '&:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover, &:active': {
+        backgroundColor: palette.action.hover,
+        borderColor: palette.primary.main,
+        color: palette.primary.main,
+      },
+      '&:active': {
+        color: palette.primary.dark,
+      },
+      '&.active': {
+        backgroundColor: palette.primary.main,
+        borderColor: palette.primary.main,
+        color: palette.primary.contrastText,
+      },
+      '&.active:hover': {
+        backgroundColor: palette.primary.dark,
+      },
     },
     '&:disabled': {
       color: palette.text.disabled,
@@ -149,6 +169,9 @@ const getButtonStyleOverrides = (
       color: palette.text.disabled,
       backgroundColor: 'transparent',
       cursor: 'not-allowed',
+    },
+    '&.active[aria-disabled="true"]': {
+      borderColor: palette.primary.main,
     },
   },
   '&.buttonPopperClose': {
@@ -171,21 +194,21 @@ const getButtonStyleOverrides = (
       backgroundColor: 'transparent',
     },
   },
-  '&.buttonFilledOutline:not(:disabled)': {
-    backgroundColor: palette.primary.main,
-    border: `3px solid transparent`,
-    color: palette.primary.contrastText,
-    '&:hover, &:active, &.active': {
-      backgroundColor: palette.primary.light,
-      border: `3px solid ${palette.primary.light}`,
-      color: palette.primary.dark,
+  '&.buttonFilledOutline': {
+    '&:not(:disabled)': {
+      backgroundColor: palette.primary.main,
+      border: `3px solid transparent`,
+      color: palette.primary.contrastText,
     },
-    '&:active, &.active': {
-      borderColor: palette.primary.main,
+    '&:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover, &:active, &.active': {
+        backgroundColor: palette.primary.dark,
+        color: palette.primary.contrastText,
+      },
     },
-  },
-  '&.buttonFilledOutline:disabled': {
-    backgroundColor: palette.action.disabledBackground,
+    '&:disabled': {
+      backgroundColor: palette.action.disabledBackground,
+    },
   },
   '&.buttonFilled': {
     // used for app-bar buttons
@@ -196,16 +219,22 @@ const getButtonStyleOverrides = (
       backgroundColor: palette.primary.main,
       color: palette.primary.contrastText,
     },
-    '&:hover': {
-      backgroundColor: palette.action.hover,
-      color: palette.text.primary,
+    '&:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover': {
+        backgroundColor: palette.action.hover,
+        color: palette.primary.main,
+      },
+      '&:active, &.active': {
+        backgroundColor: palette.primary.main,
+        color: palette.primary.contrastText,
+      },
+      '&.active:hover': {
+        backgroundColor: palette.primary.dark,
+      },
     },
-    '&:active, &.active': {
+    '&.active[aria-disabled="true"]': {
       backgroundColor: palette.primary.main,
       color: palette.primary.contrastText,
-    },
-    '&.active:hover': {
-      backgroundColor: palette.primary.dark,
     },
     '&:disabled': {
       color: palette.text.disabled,
@@ -216,18 +245,25 @@ const getButtonStyleOverrides = (
     borderRadius: GEOVIEW_SHAPE.borderRadiusFull,
     height: 40,
     width: 40,
-    '&:hover': {
-      backgroundColor: palette.action.hover,
-      border: `2px solid ${palette.primary.light}`,
-      color: palette.text.primary,
+    '&:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover': {
+        backgroundColor: palette.action.hover,
+        border: `2px solid ${palette.primary.light}`,
+        color: palette.primary.main,
+      },
+      '&:active, &.active': {
+        backgroundColor: palette.primary.main,
+        border: `2px solid ${palette.primary.main}`,
+        color: palette.primary.contrastText,
+      },
+      '&.active:hover': {
+        backgroundColor: palette.primary.dark,
+      },
     },
-    '&:active, &.active': {
+    '&.active[aria-disabled="true"]': {
       backgroundColor: palette.primary.main,
       border: `2px solid ${palette.primary.main}`,
       color: palette.primary.contrastText,
-    },
-    '&.active:hover': {
-      backgroundColor: palette.primary.dark,
     },
     '&:disabled': {
       color: palette.text.disabled,

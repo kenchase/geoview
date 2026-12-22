@@ -112,6 +112,9 @@ export const getSxClasses = (theme: Theme, panelWidth?: string | number): SxStyl
           stroke: theme.palette.primary.contrastText,
         },
       },
+      '&.highlighted.active:hover:not(:disabled):not([aria-disabled="true"])': {
+        backgroundColor: theme.palette.primary.dark,
+      },
       // Override global focus indicator for NavBar buttons
       '&.Mui-focusVisible': {
         outlineColor: 'transparent',

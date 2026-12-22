@@ -115,7 +115,6 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       easing: theme.transitions.easing.easeInOut,
     }),
     '&:hover': {
-      borderColor: theme.palette.primary.main,
       backgroundColor: theme.palette.action.hover,
     },
     '&.Mui-focusVisible': {
@@ -128,6 +127,9 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
   settingsCardSelected: {
     borderColor: theme.palette.primary.main,
     backgroundColor: theme.palette.action.selected,
+    '&:hover': {
+      backgroundColor: theme.palette.action.selected,
+    },
   },
 
   settingsCardText: {

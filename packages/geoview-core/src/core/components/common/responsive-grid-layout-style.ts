@@ -93,6 +93,9 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
         color: theme.palette.primary.contrastText,
         boxShadow: 1,
       },
+      '&.active:hover:not(:disabled):not([aria-disabled="true"])': {
+        backgroundColor: theme.palette.primary.dark,
+      },
       '&.Mui-focusVisible': {
         outlineOffset: '-2px',
         boxShadow: 'none',
