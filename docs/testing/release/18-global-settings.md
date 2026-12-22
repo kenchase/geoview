@@ -59,12 +59,12 @@ Key: `globalSettings.disabledLayerTypes`.
 
 Theme is set via config property `"theme"`: `"geo.ca"` (default), `"light"`, `"dark"`, or `"canada.ca"`.
 
-| Test            | Description                                               | Steps                                               | Expected Result                                                                  | Auto |
-| --------------- | --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- | ---- |
-| geo.ca theme    | Branded geo.ca theme renders                              | 1. Look at Map 1 (`"theme": "geo.ca"`, the default) | Branded geo.ca theme renders (standard GeoView colors)                           | M    |
-| Dark theme      | Dark backgrounds, light text, correct icons               | 1. Look at Map 2 (`"theme": "dark"`)                | Dark backgrounds, light text, correct icon colors                                | M    |
-| Light theme     | Light backgrounds, dark text                              | 1. Look at Map 3 (`"theme": "light"`)               | Light backgrounds, dark text                                                     | M    |
-| Canada.ca theme | Government of Canada colours and typography are available | 1. Look at Map 4 (`"theme": "canada.ca"`)           | `#26374a` main colour, black/white/grey styling, and Helvetica typography render | M    |
+| Test            | Description                                               | Steps                                               | Expected Result                                                                                      | Auto |
+| --------------- | --------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- |
+| geo.ca theme    | Branded geo.ca theme renders                              | 1. Look at Map 1 (`"theme": "geo.ca"`, the default) | Branded geo.ca theme renders (standard GeoView colors)                                               | M    |
+| Dark theme      | Dark backgrounds, light text, correct icons               | 1. Look at Map 2 (`"theme": "dark"`)                | Dark backgrounds, light text, secondary text visibly distinct from primary text, correct icon colors | M    |
+| Light theme     | Light backgrounds, dark text                              | 1. Look at Map 3 (`"theme": "light"`)               | Light backgrounds, dark text                                                                         | M    |
+| Canada.ca theme | Government of Canada colours and typography are available | 1. Look at Map 4 (`"theme": "canada.ca"`)           | `#26374a` main colour, black/white/grey styling, and Helvetica typography render                     | M    |
 
 ## Highlight Color
 
