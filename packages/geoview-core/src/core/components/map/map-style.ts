@@ -21,10 +21,10 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
 
     '& .ol-viewport': {
       // Target OpenLayers viewport directly
-      height: '100% !important',
+      height: '100%',
       position: 'absolute',
       width: '100%',
-      backgroundColor: `${theme.palette.common.white} !important`, // Keep viewport background white to avoid black backgound in fullscreen
+      backgroundColor: theme.palette.common.white, // Keep viewport background white to avoid black backgound in fullscreen
     },
 
     '& .ol-viewport:active': {
@@ -48,7 +48,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
 
       '& .ol-overviewmap-map': {
         border: 'none',
-        display: 'block !important',
+        display: 'block',
         WebkitTransition: '300ms linear',
         MozTransition: '300ms linear',
         OTransition: '300ms linear',
@@ -77,8 +77,8 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
         position: 'absolute',
         top: 0,
         right: 0,
-        left: 'auto !important',
-        bottom: 'auto !important',
+        left: 'auto',
+        bottom: 'auto',
         backgroundColor: getMapArtwork(theme).overview.button,
       },
       // Override ol.css' .ol-control button:hover/:focus (higher specificity needed to win over ol.css)

@@ -18,7 +18,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     ...ellipsisOverflow,
     alignItems: 'center',
     width: 'auto',
-    height: 'inherit !important',
+    height: 'inherit',
     color: theme.palette.text.primary,
     lineHeight: theme.typography.body1.lineHeight,
     minHeight: '33px',

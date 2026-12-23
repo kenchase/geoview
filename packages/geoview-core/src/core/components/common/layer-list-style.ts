@@ -127,11 +127,11 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     '> span': { height: '2px' },
   },
   progressBarSingleLayer: {
-    position: 'absolute !important',
-    display: 'block !important',
+    position: 'absolute',
+    display: 'block',
     bottom: '0',
     width: '100%',
-    height: 'auto !important',
+    height: 'auto',
     '> span': { height: '2px' },
   },
   layerCount: {

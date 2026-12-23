@@ -107,7 +107,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     },
   },
   pinnedColumn: {
-    justifyContent: 'center !important',
+    justifyContent: 'center',
     textAlign: 'center',
     padding: theme.spacing(0.5, 0.75),
     '& > div': {
@@ -163,6 +163,8 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       width: '32px',
       '& .MuiTableSortLabel-icon': {
         opacity: 1,
+
+        // Override Material React Table's important sort-icon color.
         color: `${theme.palette.primary.main}!important`,
         width: '24px',
         height: '24px',

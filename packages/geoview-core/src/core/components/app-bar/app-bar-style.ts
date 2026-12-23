@@ -25,7 +25,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       border: 'unset',
       paddingBottom: theme.spacing(0),
       '&>nav': {
-        border: 'unset !important',
+        border: 'unset',
         '&>ul>li': {
           backgroundColor: theme.palette.background.paper,
           padding: theme.spacing(0),

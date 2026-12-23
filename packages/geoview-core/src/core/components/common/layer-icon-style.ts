@@ -60,7 +60,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     justifyContent: 'center',
     alignItems: 'center',
     width: 24,
-    height: '24px !important',
+    height: '24px',
     backgroundColor: theme.palette.common.white,
     border: '1px solid',
     borderColor: theme.palette.divider,

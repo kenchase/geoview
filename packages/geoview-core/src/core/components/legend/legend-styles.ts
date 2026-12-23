@@ -56,10 +56,10 @@ export const getSxClasses = (theme: Theme): SxClasses => ({
     paddingRight: theme.spacing(1.25),
   },
   loading: {
-    display: 'block !important',
+    display: 'block',
     bottom: '0',
     width: '100%',
-    height: 'auto !important',
+    height: 'auto',
     span: { height: '2px' },
   },
   legendListItem: {
@@ -122,13 +122,13 @@ export const getSxClasses = (theme: Theme): SxClasses => ({
       borderLeft: `5px solid ${theme.palette.layerVisibility?.unchecked ?? theme.palette.action.disabled}`,
     },
     '&.unchecked:focus-visible, &.unchecked.Mui-focusVisible': {
-      borderLeft: `5px solid ${theme.palette.layerVisibility?.unchecked ?? theme.palette.action.disabled} !important`,
+      borderLeft: `5px solid ${theme.palette.layerVisibility?.unchecked ?? theme.palette.action.disabled}`,
     },
     '&.checked': {
       borderLeft: `5px solid ${theme.palette.layerVisibility?.checked ?? theme.palette.action.active}`,
     },
     '&.checked:focus-visible, &.checked.Mui-focusVisible': {
-      borderLeft: `5px solid ${theme.palette.layerVisibility?.checked ?? theme.palette.action.active} !important`,
+      borderLeft: `5px solid ${theme.palette.layerVisibility?.checked ?? theme.palette.action.active}`,
     },
     '&.Mui-disabled': {
       borderLeft: '5px solid transparent',
@@ -174,6 +174,7 @@ export const getSxClasses = (theme: Theme): SxClasses => ({
     flexWrap: 'wrap',
     width: '100%',
     '& .layerListItemButton': {
+      // Same specificity as the layer-state border; Emotion's style order is not guaranteed.
       borderLeft: 'none !important',
     },
   },

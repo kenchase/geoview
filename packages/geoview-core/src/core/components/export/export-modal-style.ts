@@ -39,7 +39,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     '& input:focus-visible': {
       // MUI adds a 2px border to the bottom of the input parent on focus.
       // It has sufficient contrast to meet WCAG 2.1 requirements (see Success Criterion 1.4.11 and 2.4.7)
-      border: 'none !important',
+      border: 'none',
     },
   },
 

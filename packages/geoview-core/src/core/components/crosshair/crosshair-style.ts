@@ -17,7 +17,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    pointerEvents: 'none !important',
+    pointerEvents: 'none',
     zIndex: theme.zIndex.olControl,
   },
   crosshairInfo: {

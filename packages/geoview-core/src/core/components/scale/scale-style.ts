@@ -88,8 +88,8 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       color: theme.palette.geoViewColor?.grey.dark[500],
 
       '&.hasScaleLine::before, &.hasScaleLine::after': {
-        backgroundColor: `${theme.palette.geoViewColor?.grey.dark[500]} !important`,
-        width: '2px !important',
+        backgroundColor: theme.palette.geoViewColor?.grey.dark[500],
+        width: '2px',
       },
     },
 
