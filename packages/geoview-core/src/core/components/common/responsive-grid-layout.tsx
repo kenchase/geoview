@@ -507,6 +507,7 @@ const ResponsiveGridLayout = forwardRef(
           sx={memoSxClasses.enlargeButton}
           onClick={handleEnlargeToggle}
           tooltip={isEnlarged ? t('dataTable.reduceBtn') : t('dataTable.enlargeBtn')}
+          aria-label={isEnlarged ? t('dataTable.reduceBtn') : t('dataTable.enlargeBtn')}
         >
           {isEnlarged ? t('dataTable.reduceBtn') : t('dataTable.enlargeBtn')}
         </Button>
@@ -575,6 +576,7 @@ const ResponsiveGridLayout = forwardRef(
           disabled={isDisabled}
           aria-pressed={!isDisabled ? isGuideOpen : undefined}
           tooltip={t('guide.toggleGuide')}
+          aria-label={t('general.guide')}
         >
           {t('general.guide')}
         </Button>

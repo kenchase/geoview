@@ -124,6 +124,7 @@ export function LayersToolbar({ containerType }: TypeLayersToolbar): JSX.Element
         type="text"
         size="small"
         tooltip={t('legend.addLayer')}
+        aria-label={t('legend.addLayer')}
         tooltipPlacement="top"
         variant={displayState === 'add' ? 'contained' : 'outlined'}
         startIcon={<AddCircleOutlineIcon />}
