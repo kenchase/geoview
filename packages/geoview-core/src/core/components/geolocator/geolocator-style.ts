@@ -20,7 +20,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
   geolocator: {
     position: 'relative',
     display: 'flex',
-    zIndex: 1100,
+    zIndex: theme.zIndex.appBar,
     '& form': {
       display: 'flex',
       width: '100%',
@@ -41,7 +41,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
   },
   progressBar: {
     position: 'relative',
-    zIndex: 1100,
+    zIndex: theme.zIndex.appBar,
     '& span': {
       width: '100%',
     },
@@ -78,7 +78,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     position: 'relative',
     display: 'flex',
     flexDirection: 'column',
-    zIndex: 1100,
+    zIndex: theme.zIndex.appBar,
     marginTop: theme.spacing(1),
   },
   filterListError: {
