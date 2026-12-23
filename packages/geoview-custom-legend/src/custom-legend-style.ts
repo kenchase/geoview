@@ -176,6 +176,8 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     ...(!theme.focusVisible && {
       '&:focus-visible': {
         ...getFocusIndicatorStyles(theme.palette.geoViewColor ?? defaultGeoViewColors),
+
+        // Fallback focus border, only used when the theme has no focusVisible style.
         border: 'none !important',
       },
     }),
@@ -192,8 +194,10 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
 
   // Reset margins for description text (important for group descriptions)
   descriptionCollapse: {
+    // Override the legend item's Collapse margin on the description root.
     marginLeft: `${theme.spacing(0)} !important`,
     '& .MuiCollapse-vertical': {
+      // Same specificity as the legend item's Collapse margin; Emotion's style order is not guaranteed.
       marginLeft: `${theme.spacing(0)} !important`,
     },
   },

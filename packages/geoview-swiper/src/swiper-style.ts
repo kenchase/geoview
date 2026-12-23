@@ -30,7 +30,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
     zIndex: 151,
     boxSizing: 'content-box',
     margin: theme.spacing(0),
-    padding: `${theme.spacing(0)} !important`,
+    padding: theme.spacing(0),
     touchAction: 'none',
   },
 
@@ -38,7 +38,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
     width: '8px',
     height: '100%',
     cursor: 'col-resize',
-    top: '0!important',
+    top: '0',
 
     '& .handleContainer': {
       position: 'relative',
@@ -64,7 +64,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
     width: '100%',
     height: '8px',
     cursor: 'row-resize',
-    left: '0!important',
+    left: '0',
 
     '& .handleContainer': {
       position: 'relative',
