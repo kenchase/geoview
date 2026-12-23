@@ -84,6 +84,20 @@ deliberate exception. For artwork and image backings in components, use
 `theme.palette.common.white`. Map-info controls keep neutral text and use MUI's normal hover tint;
 avoid suppressing the hover background or replacing it with a custom colour.
 
+For standard app-bar, nav-bar and footer controls, keep interaction states distinct:
+
+| State            | Appearance                                      |
+| ---------------- | ----------------------------------------------- |
+| Rest             | Base surface, no selected fill                  |
+| Hover            | `action.hover` tint                             |
+| Selected         | `primary.main` fill with `primary.contrastText` |
+| Selected + hover | `primary.dark` fill with `primary.contrastText` |
+| Focus            | Outline and halo, not a focus-only fill         |
+
+- Filled close buttons stay filled and darken on hover to keep their text legible.
+- Layer settings cards use a primary border and selected tint so the selected card stays identifiable.
+- Layer-list rows inherit their parent surface on selected hover and focus to preserve the list surface.
+
 ### Palette extension getters
 
 [`palette-extensions.ts`](https://github.com/Canadian-Geospatial-Platform/geoview/blob/develop/packages/geoview-core/src/ui/style/palette-extensions.ts) is the
@@ -312,7 +326,7 @@ Use the focus selector that matches the element receiving focus:
 - Native or custom focusable elements: use `&:focus-visible`.
 - A wrapper that indicates focus on a child: use `&:has(.Mui-focusVisible)` for a MUI child or `&:has(:focus-visible)` for a native/custom child.
 
-Let the theme provide the standard indicator for MUI controls. For custom controls or composite wrappers that need to draw an indicator, use `getFocusIndicatorStyles()` from `themeOptionsGenerator.ts`. Keep local overrides limited to layout needs such as inset placement or suppressing a redundant halo; do not restate the standard ring's color, width, or halo locally.
+Let the theme provide the standard indicator for MUI controls. For custom controls or composite wrappers that need to draw an indicator, use `getFocusIndicatorStyles()` from `themeOptionsGenerator.ts`. Use `getInsetFocusIndicatorStyles(theme)` where an outside ring would be clipped. Keep local overrides limited to layout needs such as inset placement or suppressing a redundant halo; do not restate the standard ring's color, width, or halo locally. Do not use a fill to show focus or hide the outline.
 
 When an inset offset equals the outline width, use the existing `FOCUS_OUTLINE_WIDTH` constant (for example, ``outlineOffset: `-${FOCUS_OUTLINE_WIDTH}` ``) rather than repeating its pixel value. Keep distinct one-off offsets literal; do not add tokens for them. Use `boxShadow: 'none'` directly when the halo must be suppressed.
 

@@ -368,7 +368,8 @@ Start at [themeOptionsGenerator.ts](../../packages/geoview-core/src/ui/style/the
   [Custom Legend](../../packages/geoview-custom-legend/src/custom-legend-style.ts) description buttons
   use the native indicator instead of the former 2px text-colored outline; preserve external-theme fallbacks.
 - Table, Guide, and compact panel controls keep local inset/no-halo exceptions rather than a second
-  universal ring. App-bar/nav-bar ring suppression remains a separate accessibility/design review item.
+  universal ring. App-bar, nav-bar, Guide toggle, and tabs use `getInsetFocusIndicatorStyles` where
+  an outside ring would be clipped. Follow the [state styling conventions](../../docs/development/conventions/styling-best-practices.md#colour-roles-and-state-styling).
   Verify clipping in paint-contained tables, adjacent button groups, portals, and fullscreen.
   Scale/mouse-position groups, OpenLayers controls, AOI cards, media, and vendor overlays need separate checks.
 - [Lightbox](../../packages/geoview-core/src/core/components/lightbox/lightbox-style.ts) styles YARL controls

@@ -72,8 +72,8 @@ Keyboard focus is shown with a contrasting outline, usually with an additional h
 varies by control so the indicator fits its shape and available space. Form inputs use an
 outline without the halo in keyboard navigation mode.
 
-Some app-bar/nav-bar controls still suppress the standard ring; this remains an accessibility/design
-review item. See the [contrast and visual-indicator release tests](testing/release/21-wcag-accessibility.md#contrast-amp-visual-indicators)
+App-bar and nav-bar buttons use inset indicators to fit inside their containers.
+See the [contrast and visual-indicator release tests](testing/release/21-wcag-accessibility.md#contrast-amp-visual-indicators)
 for verification, and [styling best practices](development/conventions/styling-best-practices.md#_8-keyboard-focus-indicators)
 for developer guidance.
 

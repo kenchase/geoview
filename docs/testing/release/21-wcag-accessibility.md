@@ -187,14 +187,14 @@ Keyboard-owned panels retain Tab/Shift+Tab boundaries. Non-modal panels permit d
 
 Verify using live keyboard navigation, computed styles and written observations; no screenshots
 or visual snapshots are required. Allow focus transitions to settle before inspecting styles.
-Existing app-bar/nav-bar ring suppression is a separately tracked accessibility/design exception,
-not a passing result for the universal focus-indicator check.
 
-| Test                          | Description                | Steps                                                | Expected Result                                          | Auto |
-| ----------------------------- | -------------------------- | ---------------------------------------------------- | -------------------------------------------------------- | ---- |
-| Focus indicators visible      | Focus ring on all elements | 1. Tab through all elements                          | Every focused element has a visible focus ring/outline   | M    |
-| Focus indicator in all themes | Focus visible in all theme | 1. Switch to every theme<br>2. Tab through elements  | Focus indicators are still visible (sufficient contrast) | M    |
-| Color is not sole indicator   | Status uses icons/text too | 1. Check layer status changes (loaded/error/loading) | Icons or text are used in addition to color              | M    |
+| Test                          | Description                         | Steps                                                                                                                                                     | Expected Result                                                                                                           | Auto |
+| ----------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---- |
+| Focus indicators visible      | Focus ring on all elements          | 1. Tab through all elements                                                                                                                               | Every focused element has a visible, unclipped outline; a 99+ notification badge may cover a small part of the focus ring | M    |
+| Focus indicator in all themes | Focus visible in all theme          | 1. Switch to every theme<br>2. Tab through elements                                                                                                       | Focus indicators are still visible (sufficient contrast)                                                                  | M    |
+| Interaction states            | Hover, selected and disabled states | In light, dark, geo.ca and canada.ca, inspect hover, selected, selected + hover and disabled states on app-bar/nav-bar buttons and footer tabs            | States should be distinct; disabled controls should not react to hover                                                    | M    |
+| Layer settings cards          | Selected border                     | On RT-08 Map 2, open Layers, select a WMS or Esri Image layer, open its settings and expand the style or raster function selector. Hover and select cards | Only the selected card should have a primary-coloured border                                                              | M    |
+| Color is not sole indicator   | Status uses icons/text too          | 1. Check layer status changes (loaded/error/loading)                                                                                                      | Icons or text are used in addition to color                                                                               | M    |
 
 ## Resize, Reflow & Text Spacing
 
