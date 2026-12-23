@@ -84,6 +84,12 @@ deliberate exception. For artwork and image backings in components, use
 `theme.palette.common.white`. Map-info controls keep neutral text and use MUI's normal hover tint;
 avoid suppressing the hover background or replacing it with a custom colour.
 
+ESLint warns about hard-coded colours and numeric `zIndex` values in component styles. The warnings
+are reminders, not a complete check, and they don't fail the build. Use a theme colour or a named
+`theme.zIndex` value where one fits. If a fixed value is the right choice, keep it and give the reason
+in an `eslint-disable-next-line no-restricted-syntax` comment. If an `!important` has to stay, add a
+comment saying what it overrides.
+
 ### Palette extension getters
 
 [`palette-extensions.ts`](https://github.com/Canadian-Geospatial-Platform/geoview/blob/develop/packages/geoview-core/src/ui/style/palette-extensions.ts) is the
