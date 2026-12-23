@@ -45,6 +45,7 @@ export default function Edit({ id }: EditProps): JSX.Element {
     <IconButton
       id={id}
       aria-label={t('drawer.edit')}
+      aria-pressed={isEditing}
       tooltipPlacement="left"
       className={isEditing ? 'highlighted active' : ''}
       onClick={handleToggleEditing}

@@ -37,6 +37,7 @@ export default function Shortcuts(): JSX.Element {
   return (
     <IconButton
       aria-label={t('drawer.toggleShortcuts')}
+      aria-pressed={areShortcutsEnabled}
       tooltipPlacement="left"
       className={areShortcutsEnabled ? 'highlighted active' : ''}
       onClick={handleShortcuts}

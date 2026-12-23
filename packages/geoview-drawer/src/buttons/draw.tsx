@@ -45,6 +45,7 @@ export default function Draw({ id }: DrawProps): JSX.Element {
     <IconButton
       id={id}
       aria-label={t('drawer.toggleDrawing')}
+      aria-pressed={isDrawing}
       tooltipPlacement="left"
       className={isDrawing ? 'highlighted active' : ''}
       onClick={handleDraw}

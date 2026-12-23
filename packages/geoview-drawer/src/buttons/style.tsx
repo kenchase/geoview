@@ -493,6 +493,7 @@ export function StylePanel(): JSX.Element {
             <Box sx={memoSxClasses.formattingRow}>
               <IconButton
                 aria-label={t('drawer.textBold')}
+                aria-pressed={!!style.textBold}
                 tooltipPlacement="bottom"
                 onClick={handleToggleBold}
                 className={style.textBold ? 'highlighted active' : ''}
@@ -502,6 +503,7 @@ export function StylePanel(): JSX.Element {
               </IconButton>
               <IconButton
                 aria-label={t('drawer.textItalic')}
+                aria-pressed={!!style.textItalic}
                 tooltipPlacement="bottom"
                 onClick={handleToggleItalic}
                 className={style.textItalic ? 'highlighted active' : ''}

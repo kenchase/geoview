@@ -48,6 +48,7 @@ export default function Snapping(): JSX.Element {
   return (
     <IconButton
       aria-label={t('drawer.toggleSnapping')}
+      aria-pressed={isSnapping}
       tooltipPlacement="left"
       onClick={handleToggleSnapping}
       className={isSnapping ? 'highlighted active' : ''}
