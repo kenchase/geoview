@@ -5,7 +5,9 @@ import { FOCUS_OUTLINE_WIDTH, getFocusIndicatorStyles } from '@/ui/style/themeOp
 
 /** Theme-independent top-panel styles, passed as objects to ResponsiveGrid panels. */
 export const TOP_PANEL_STYLES = {
+  // eslint-disable-next-line no-restricted-syntax -- Keep the left top panel above the right top panel.
   left: { zIndex: 200 },
+  // eslint-disable-next-line no-restricted-syntax -- Keep the right top panel below the left top panel.
   right: { zIndex: 100, alignContent: 'flex-end' },
   leftFullscreen: { zIndex: 'unset' },
   rightFullscreen: { zIndex: 'unset', alignContent: 'flex-end' },
@@ -53,6 +55,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     position: 'absolute',
     top: '16px',
     right: '16px',
+    // eslint-disable-next-line no-restricted-syntax -- No matching theme value for the guide close button's local layer.
     zIndex: 1000,
   },
   /** App bar guide sits below a taller header, so the close button needs extra top offset. */

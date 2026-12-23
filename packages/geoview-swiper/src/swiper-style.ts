@@ -27,6 +27,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
     backgroundColor: getMapArtwork(theme).swiper.control,
 
     // Literal until map plugins receive the map's GeoView theme (#3835); must stay mapNavigation (150) + 1.
+    // eslint-disable-next-line no-restricted-syntax -- Keep the bar above map navigation until swiper receives its theme (#3835).
     zIndex: 151,
     boxSizing: 'content-box',
     margin: theme.spacing(0),
@@ -44,6 +45,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
       position: 'relative',
       width: '58px',
       height: '24px',
+      // eslint-disable-next-line no-restricted-syntax -- No matching theme value for the vertical handle's local layer.
       zIndex: 1,
       top: '50%',
       left: '-25px',
@@ -70,6 +72,7 @@ export const getSxClasses = (theme: Theme, mapHeight: number): SxStyles => ({
       position: 'relative',
       height: '58px',
       width: '24px',
+      // eslint-disable-next-line no-restricted-syntax -- No matching theme value for the horizontal handle's local layer.
       zIndex: 1,
       left: '50%',
       top: '-24px',

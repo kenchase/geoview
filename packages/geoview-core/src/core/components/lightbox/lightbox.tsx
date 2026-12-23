@@ -221,6 +221,7 @@ export const LightboxImg = memo(({ open, slides, index, exited, onSlideChange }:
       styles={{
         // Keep the lightbox above all shell UI so it stays focus-trapped and unobstructed
         root: { zIndex: theme.zIndex.snackbar + 1 },
+        // eslint-disable-next-line no-restricted-syntax -- The lightbox backdrop uses a fixed translucent scrim.
         container: { backgroundColor: 'rgba(0, 0, 0, .9)' },
       }}
       portal={shellContainer ? { root: shellContainer } : undefined}

@@ -254,6 +254,7 @@ export const CANVAS_STYLES = {
     minHeight: 'auto', // Auto height based on content
     padding: `${SHARED_STYLES.padding}px`,
     fontFamily: SHARED_STYLES.fontFamily,
+    // eslint-disable-next-line no-restricted-syntax -- The exported page needs a neutral white background.
     backgroundColor: 'white',
     display: 'flex' as const,
     flexDirection: 'column' as const,
@@ -417,6 +418,7 @@ export const CANVAS_STYLES = {
     minHeight: 'auto', // Auto height based on content
     padding: `${SHARED_STYLES.padding}px`,
     fontFamily: SHARED_STYLES.fontFamily,
+    // eslint-disable-next-line no-restricted-syntax -- The exported overflow page needs a neutral white background.
     backgroundColor: 'white',
   }),
   overflowContainer: {

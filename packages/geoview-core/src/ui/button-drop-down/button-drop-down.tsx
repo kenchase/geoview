@@ -20,6 +20,7 @@ export interface ButtonDropDownPropsExtend extends ButtonGroupProps {
 }
 
 // Static style outside of component
+// eslint-disable-next-line no-restricted-syntax -- No matching theme value for this local popper layer.
 const POPPER_STYLES = { zIndex: 1 } as const;
 
 /**

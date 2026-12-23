@@ -191,6 +191,29 @@ const NON_SPACING_SYNTAX_RESTRICTIONS = [
 ];
 
 const BASE_SYNTAX_RESTRICTIONS = [...SPACING_RESTRICTIONS, ...NON_SPACING_SYNTAX_RESTRICTIONS];
+const STANDARD_SYNTAX_RESTRICTIONS = [...BASE_SYNTAX_RESTRICTIONS, ...TYPOGRAPHY_RESTRICTIONS, ...ZERO_LENGTH_RESTRICTIONS];
+
+const STYLE_COLOR_KEY =
+  '/^(?:color|bgcolor|background\\w*|border\\w*|outline\\w*|boxShadow|textShadow|fill|stroke|caretColor|textDecoration\\w*|columnRule\\w*|accentColor)$/i';
+const STYLE_COLOR_PROPERTY = `Property:matches([key.name=${STYLE_COLOR_KEY}], [key.value=${STYLE_COLOR_KEY}])`;
+const STYLE_COLOR_VALUE = String.raw`/(?:#[0-9a-f]{3,8}\b|(?:rgb|rgba|hsl|hsla)\s*\(|(?:^|[^a-zA-Z0-9_.-])(?:black|white|red|blue|green|yellow|orange|grey|gray)(?:$|[^a-zA-Z0-9_.-]))/i`;
+const STYLE_COLOR_LITERAL = `Literal[value=${STYLE_COLOR_VALUE}]`;
+const STYLE_COLOR_TEMPLATE = `TemplateElement[value.raw=${STYLE_COLOR_VALUE}]`;
+// These restrictions are a reminder, not a complete check.
+const STYLE_LITERAL_RESTRICTIONS = [
+  {
+    selector: [
+      `${STYLE_COLOR_PROPERTY} > ${STYLE_COLOR_LITERAL}.value:not(NewExpression *)`,
+      `${STYLE_COLOR_PROPERTY} > TemplateLiteral.value > :matches(${STYLE_COLOR_TEMPLATE}, ${STYLE_COLOR_LITERAL}):not(NewExpression *)`,
+      `${STYLE_COLOR_PROPERTY} > ConditionalExpression.value > :matches(${STYLE_COLOR_LITERAL}.consequent, ${STYLE_COLOR_LITERAL}.alternate):not(NewExpression *)`,
+    ].join(', '),
+    message: 'Use a theme colour, or add an eslint-disable-next-line comment with the reason for a fixed value.',
+  },
+  {
+    selector: String.raw`Property:matches([key.name="zIndex"], [key.value="zIndex"]) > :matches(Literal[raw=/^(?:[0-9]|\.[0-9])/], UnaryExpression[operator=/^[+-]$/][argument.raw=/^(?:[0-9]|\.[0-9])/]):not(NewExpression *)`,
+    message: 'Use a theme z-index, or add an eslint-disable-next-line comment with the reason for a fixed value.',
+  },
+];
 
 const config = [
   js.configs.recommended,
@@ -551,13 +574,21 @@ export default [
       'geoview-core/src/core/components/export/layout-styles.ts',
     ],
     rules: {
-      'no-restricted-syntax': [
-        1, // Match the existing restricted-syntax warning level.
-        ...BASE_SYNTAX_RESTRICTIONS,
-        ...TYPOGRAPHY_RESTRICTIONS,
-        ...ZERO_LENGTH_RESTRICTIONS,
-      ],
+      'no-restricted-syntax': [1, ...STANDARD_SYNTAX_RESTRICTIONS],
     },
+  },
+  {
+    basePath: PACKAGES_ROOT,
+    files: ['geoview-*/src/**/*.tsx', 'geoview-*/src/**/*-style.ts', 'geoview-*/src/**/*-styles.ts'],
+    ignores: [
+      'geoview-test-suite/**',
+      '**/{test,tests,__tests__}/**',
+      '**/*.{test,spec}.{ts,tsx}',
+      'geoview-core/src/ui/style/theme.tsx',
+      // OpenLayers canvas rendering styles, not component styles.
+      'geoview-core/src/core/components/nav-bar/buttons/measurement-label-style.ts',
+    ],
+    rules: { 'no-restricted-syntax': ['warn', ...STANDARD_SYNTAX_RESTRICTIONS, ...STYLE_LITERAL_RESTRICTIONS] },
   },
   {
     // Keep dom-helper's existing DOM-access allowance without disabling typography checks.
@@ -570,7 +601,7 @@ export default [
     basePath: PACKAGES_ROOT,
     files: ['geoview-core/src/core/components/export/layout-styles.ts'],
     rules: {
-      'no-restricted-syntax': [1, ...NON_SPACING_SYNTAX_RESTRICTIONS, ...ZERO_LENGTH_RESTRICTIONS],
+      'no-restricted-syntax': [1, ...NON_SPACING_SYNTAX_RESTRICTIONS, ...ZERO_LENGTH_RESTRICTIONS, ...STYLE_LITERAL_RESTRICTIONS],
     },
   },
   {

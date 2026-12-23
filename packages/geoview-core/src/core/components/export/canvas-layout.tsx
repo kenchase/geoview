@@ -174,6 +174,7 @@ export async function createCanvasMapUrls(mapId: string, props: FileExportProps)
     scale: dpi / EXPORT_CONSTANTS.DEFAULT_DPI,
     logging: isLocalhost() ? true : false, // Enable html2canvas logging in local dev for easier debugging, disable in prod for performance
     useCORS: true,
+    // eslint-disable-next-line no-restricted-syntax -- The exported canvas needs a neutral white background.
     backgroundColor: '#ffffff',
   });
 

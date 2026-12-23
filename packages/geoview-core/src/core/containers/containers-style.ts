@@ -81,6 +81,7 @@ export const getShellSxClasses = (theme: Theme, appHeight: number): SxStyles => 
     left: 0,
     bottom: 0,
     overflow: 'clip',
+    // eslint-disable-next-line no-restricted-syntax -- No matching theme value for the shell's zero stacking level.
     zIndex: 0,
     height: '100%',
   },
@@ -113,6 +114,7 @@ export const getShellSxClasses = (theme: Theme, appHeight: number): SxStyles => 
     width: '100%',
     position: 'relative',
     alignItems: 'stretch',
+    // eslint-disable-next-line no-restricted-syntax -- No matching theme value for the map shell's zero stacking level.
     zIndex: 0,
     containerType: 'size',
     containerName: 'map',

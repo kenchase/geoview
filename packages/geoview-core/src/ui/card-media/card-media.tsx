@@ -18,6 +18,7 @@ export interface CardMediaPropsExtend extends CardMediaProps {
 const DEFAULT_STYLES = {
   cursor: 'pointer',
   '&:focus': {
+    // eslint-disable-next-line no-restricted-syntax -- No matching theme value for this fixed focus outline.
     outline: '2px solid #1976d2', // use theme color if available
   },
 } as const;

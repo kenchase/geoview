@@ -44,6 +44,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     bottom: 0,
     left: 0,
     right: 0,
+    // eslint-disable-next-line no-restricted-syntax -- Keep the drag overlay above the drop zone contents.
     zIndex: 9999,
     textAlign: 'center',
     color: theme.palette.text.primary,

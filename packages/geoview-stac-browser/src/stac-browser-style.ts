@@ -88,6 +88,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     position: 'sticky',
     top: 0,
     backgroundColor: theme.palette.surface?.low ?? theme.palette.background.default,
+    // eslint-disable-next-line no-restricted-syntax -- Keep sticky navigation above scrolling panel content.
     zIndex: 1,
     borderBottom: `1px solid ${theme.palette.divider}`,
   },
