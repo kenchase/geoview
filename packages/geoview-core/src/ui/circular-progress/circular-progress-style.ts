@@ -25,6 +25,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
     opacity: 1,
   },
   progress: {
+    // Override MUI's inline size to keep the loading spinner at 100px.
     width: '100px !important',
     height: '100px !important',
     position: 'absolute',

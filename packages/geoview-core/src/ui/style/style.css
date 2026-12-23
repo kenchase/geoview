@@ -4,6 +4,7 @@ Hold viewer specific css not inside theme
 
 .geoview-map {
   box-sizing: border-box;
+  /* Keep the map positioned when the host page styles this element. */
   position: relative !important;
 }
 
@@ -23,6 +24,7 @@ Hold viewer specific css not inside theme
  * - CSS class: For HTML string manipulation (e.g., linkified content from external sources)
  * - JS object: For React components using sx prop (e.g., <Box sx={visuallyHidden}>)
  */
+/* Keep screen-reader-only content hidden when other styles target the same element. */
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;

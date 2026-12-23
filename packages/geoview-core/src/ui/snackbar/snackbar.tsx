@@ -68,6 +68,8 @@ function SnackbarUI(props: SnackBarProps): JSX.Element {
     logger.logTraceUseMemo('SNACKBAR - memoSnackbarStyles');
     return {
       position: 'absolute',
+
+      // Override MUI's breakpoint-specific bottom offset.
       bottom: '40px!important',
     };
   }, []);

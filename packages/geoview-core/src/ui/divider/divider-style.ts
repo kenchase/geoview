@@ -11,7 +11,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
   vertical: {
     alignSelf: 'center',
     height: 40,
-    width: '1px !important',
+    width: '1px',
     backgroundColor: theme.palette.divider,
   },
   horizontal: {

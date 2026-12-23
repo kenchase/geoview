@@ -45,7 +45,7 @@ export const getSxClasses = (theme: Theme, isMapFullScreen: boolean, appHeight: 
       // In fullscreen the header height varies (e.g. mobile dropdown), so the panel takes the remaining space and may shrink to 0
       ...(isMapFullScreen ? { flexBasis: 0, minHeight: 0, height: 'auto' } : { height: `calc(${appHeight} - 56px)` }),
       overflow: 'hidden',
-      paddingTop: `${theme.spacing(0)} !important`,
+      paddingTop: theme.spacing(0),
       width: '100%',
       '.tab-panel': {
         height: '100%',
@@ -93,6 +93,7 @@ export const getSxClasses = (theme: Theme, isMapFullScreen: boolean, appHeight: 
         borderRadius: GEOVIEW_SHAPE.borderRadiusSm,
       },
       '& .MuiSelect-select': {
+        // Override MUI's higher-specificity select right padding.
         padding: `${theme.spacing(1, 1.5)} !important`,
       },
     },

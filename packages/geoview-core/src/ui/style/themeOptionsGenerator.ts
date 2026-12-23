@@ -568,6 +568,7 @@ export const generateThemeOptions = ({
               },
 
               '& .MuiListItemButton-root:not(.Mui-focusVisible)': {
+                // Keep priority over the equal-specificity selected layer-list button background.
                 backgroundColor: 'transparent !important',
               },
 

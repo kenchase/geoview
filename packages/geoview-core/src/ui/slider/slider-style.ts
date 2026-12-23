@@ -41,7 +41,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       },
     },
     '& .MuiSlider-thumb:hover:not(.Mui-focusVisible)': {
-      boxShadow: 'rgba(1, 0, 155, 0.7) 0 0 0 3px !important',
+      boxShadow: 'rgba(1, 0, 155, 0.7) 0 0 0 3px',
     },
     '& .MuiSlider-valueLabel': {
       fontSize: theme.typography.caption.fontSize,
@@ -81,7 +81,7 @@ export const getSxClasses = (theme: Theme): SxStyles => ({
       },
     },
     '& .MuiSlider-markLabel-overlap': {
-      display: 'none !important',
+      display: 'none',
     },
     '& .MuiSlider-mark-hidden': {
       opacity: 0,
